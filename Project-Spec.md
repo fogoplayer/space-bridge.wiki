@@ -9,7 +9,7 @@ init({
 Initial setup for SpaceBridge.
 
 ### Parameters
-`baseUrl`- the base URL of the server where remote requests should be routed to
+`baseUrl` - the base URL of the server where remote requests should be routed to
 
 ### Returns
 void
@@ -42,3 +42,11 @@ A promise that resolves to the return value of `func`
 
 ### Throws
 none
+
+---
+# Client-side methods
+
+## import
+```typescript
+import(url: string, members: string[]): {typeof members[number]: Promise<any>}
+```
