@@ -11,4 +11,5 @@ Resource-based Balancer polls environments and asks for information about statu
 ML Algorithm SpaceBridge is a classification problem: is this a local situation or a remote situation? Make an MLP to take in data about client and server status (could be combined with agent from resource-based) and makes a decision | Actually zero wasted execution Relatively fast once trained Resistant to unusual combinations of parameters Potential to find novel considerations | Creating training data would be prohibitively difficult Probably the most complicated to implement
 
 How can we secure client-side code?
+
 Can we have clients use each other as execution environments? Your workstation beefs up your laptop?
