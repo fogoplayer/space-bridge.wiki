@@ -1,4 +1,5 @@
 What trade-offs do different load balancers make?
+ - Can we train a machine-learning model to effectively predict the ideal environment based purely on observation?
 
 Approach | Pros | Cons
 -- | -- | --
