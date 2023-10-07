@@ -1,3 +1,58 @@
+## Summary
+r Considerations:
+
+1.  **Performance**
+
+1.  Run in the most performant environment
+2.  Implement the server-side version using native languages/APIs
+
+3.  **Availability**
+
+1.  network problems interrupt client/server communication
+2.  client doesn't meet minimum specs
+3.  client-side code has not been downloaded
+4.  server is down (maintenance/overloaded)
+
+5.  **Cost**
+
+1.  Cheaper for customer for code to run on the server
+2.  Cheaper for company for code to run on the client
+
+Types of users:
+
+1.  **Speed above all else** - Just run wherever is fastest.
+
+1.  An offline server or underspecced client would be considered infinite execution time and would always lose
+
+3.  **Improve load times** - Use the remote option while it's downloading, then pivot to any of these other strategies.
+4.  **Save data** - Use exclusively remote until some state is reached (such as a user opting-in to offline availability). Then download client-side code and pivot to any of these other strategies
+5.  **Client-first** - Execute it on the local device, but if that device isn't supported fall back to a server
+6.  **Server-first** - Execute on the server, but if it's unavailable (network interrupt, maintenance, DDoS) execute locally
+
+    *(Both 4 and 5 could be implemented literally, where switching environments is a last resort, or as a threshold where some huge performance discrepancy is treated as effectively being unavailable)*
+
+1.  introduces caching concerns
+
+Based on that, here's my spec for the demo I plan to build:
+
+-   3 pages
+
+-   blocks rendering until everything loads
+-   uses remote while logic downloads
+-   uses remote until the user triggers it.
+
+-   All 3 pages let you perform some expensive computation (AI image generation seems like a good option).\
+    "Expensive" is both in terms of lots of code to load over the network and CPU time to perform the calculation
+-   Have a side panel that:
+
+-   allows the user to control the bias
+-   simulate server/client unavailability
+-   simulate network throttling (is that possible?)
+-   simulate faster/slower server/client
+-   see stats/logs of requests
+-   see estimated costs (approximated through CPU time used on client/server?)
+
+## Details
 Defining a limited set of use cases for SpaceBridge is tricky. The purpose of the library is to combine the best of client-side and server-side execution:
 
 Client | Server
