@@ -78,3 +78,4 @@ I kinda don't want to support min requirements in a spec kind of way
  - if a user is OK with something taking forever, why stop them?
  - Performance deltas feel more flexible anyway
  
+One more side note: bridging a functional UX library like React would be a bonkers fun project
