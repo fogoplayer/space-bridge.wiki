@@ -5,15 +5,15 @@ User Considerations:
 
 1.  **Performance**
 
-   1.  Run in the most performant environment
-   2.  Implement the server-side version using native languages/APIs
+   a.  Run in the most performant environment
+   b.  Implement the server-side version using native languages/APIs
 
 3.  **Availability**
 
-  1.  network problems interrupt client/server communication
-  2.  client doesn't meet minimum specs
-  3.  client-side code has not been downloaded
-  4.  server is down (maintenance/overloaded)
+  a.  network problems interrupt client/server communication
+  b.  client doesn't meet minimum specs
+  c.  client-side code has not been downloaded
+  d.  server is down (maintenance/overloaded)
 
 5.  **Cost**
 
