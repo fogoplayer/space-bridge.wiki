@@ -1,4 +1,4 @@
-# Load Balancers
+## Load Balancers
 
 [https://aws.amazon.com/what-is/load-balancing/#:~:text=Load%20balancers%20increase%20the%20fault,or%20upgrades%20without%20application%20downtime](https://aws.amazon.com/what-is/load-balancing/#:~:text=Load%20balancers%20increase%20the%20fault,or%20upgrades%20without%20application%20downtime)
 
@@ -84,11 +84,11 @@ A Guide to Dynamic Load Balancing in Distributed Computer Systems (Ali M. Alakee
 
 Using stochastic learning automata for job scheduling in distributed processing systems
 
-# Actor Model
+## Actor Model
 
 https://www.brianstorti.com/the-actor-model/
 
-# Distributed Object Stores
+## Distributed Object Stores
 
 Wikipedia has good articles on distributed object, fragmented objects, and distributed object communication
 
@@ -132,3 +132,21 @@ A few options:
 - Allow the user to select strategies, workbox - style?
 
 "Motivating application" Chen 2017
+
+## Circuit Breaker Design pattern
+
+https://en.wikipedia.org/wiki/Circuit_breaker_design_pattern
+ - Breaker has 3 states: open, closed, half-closed
+    - Closed - requests go through normally
+    - Open - go to a default behavior (for us, probably local execution)
+    - Half-closed - some requests go through, most have the default behavior
+ - Breaker is normally closed. 
+ - When requests start failing, breaker opens for a predetermined amount of time.
+ - Breaker then shifts to half-closed, where it lets only some through
+    - If requests start succeeding, it closes
+    - If requests keep failing, it reopens
+
+We get this for free with most of our proposed strategies: if the server is having trouble, the resulting performance issues will bias in favor of local execution for all algorithms. Half-closed is handled slightly differently:
+ - Sampled race -  Server is only called again during a race
+ - Least Response time - Server is only called again once its score drops low enough
+ - ML - Server is queried for stats, but that's relatively cheap. Could be made even more resilient if necessary.
