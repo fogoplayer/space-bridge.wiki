@@ -1,4 +1,4 @@
-What trade-offs do different load balancers make?
+What trade-offs do different load balancing algorithms make?
  - Can we train a machine-learning model to effectively predict the ideal environment based purely on observation?
 
 Approach | Pros | Cons
@@ -13,3 +13,5 @@ ML Algorithm SpaceBridge is a classification problem: is this a local situation
 How can we secure client-side code?
 
 Can we have clients use each other as execution environments? Your workstation beefs up your laptop?
+
+Can we provide an abstraction on top of the file system using something like IndexedDB?
