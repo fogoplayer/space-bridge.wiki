@@ -47,11 +47,11 @@ Performance is the tie-breaker. If each environment is _possible_, how do you pi
 
 So, with all of that explaining why defining use cases is so futile... let's define some use cases:
 
-1. Speed above all else. Just run wherever is fastest. (An offline server or underspecced client would be considered infinite execution time and would always lose)
-2. Improve load times. Use the remote option while it's downloading, then pivot to any of these other strategies.
-3. Save data. Use exclusively remote until some state is reached (such as a user opting in to offline availability). Then download client-side code and pivot to any of these other strategies
-4. Client-first. Execute it on the local device, but if that device isn't supported fall back to a server
-5. Server-first. Execute on the server, but if it's unavailable (network interrupt, maintenance, DDoS) execute locally
+1. **Speed above all else.** Just run wherever is fastest. (An offline server or underspecced client would be considered infinite execution time and would always lose)
+2. **Improve load times.** Use the remote option while it's downloading, then pivot to any of these other strategies.
+3. **Save data.** Use exclusively remote until some state is reached (such as a user opting in to offline availability). Then download client-side code and pivot to any of these other strategies
+4. **Client-first.** Execute it on the local device, but if that device isn't supported fall back to a server
+5. **Server-first.** Execute on the server, but if it's unavailable (network interrupt, maintenance, DDoS) execute locally
    (Both 4 and 5 could be implemented literally, where switching environments is a last resort,
    or as a threshhold, and some huge performance discrepancy is treated as effectively being unavailable)
     - introduces caching concerns
