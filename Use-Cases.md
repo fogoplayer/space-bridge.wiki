@@ -3,10 +3,11 @@ Defining a limited set of use cases for SpaceBridge is tricky. The purpose of th
 Client | Server
 -- | --
 Low latency | Works on low-end devices (no minimum requirements, guaranteed access to powerful hardware)
-Cheaper for the company | Faster loading times
-Not dependent on network connection | IP security – keeping proprietary code where it’s inaccessible
+Cheaper for the company | Cheaper for the customer 
+Not dependent on network connection | Faster loading times 
 Resilient to server downtime | Can be implemented in languages other than JS
 .  | More access to low-level APIs & native filesystem
+.  | IP security – keeping proprietary code where it’s inaccessible
 
 There are a few more advantages to server-side that are probably out of the scope of current research:
  - Security - code is executing in a trusted environment
@@ -41,10 +42,39 @@ So, with all of that explaining why defining use cases is so futile... let's def
 
 1. Speed above all else. Just run wherever is fastest. (An offline server or underspecced client would be considered infinite execution time and would always lose)
 2. Improve load times. Use the remote option while it's downloading, then pivot to any of these other strategies.
-3. Client-first. Execute it on the local device, but if that device isn't supported fall back to a server
-4. Server-first. Execute on the server, but if it's unavailable (network interrupt, maintenance, DDoS) execute locally
-   (Both 3 and 4 could be implemented literally, where switching environments is a last resort,
+3. Save data. Use exclusively remote until some state is reached (such as a user opting in to offline availability). Then download client-side code and pivot to any of these other strategies
+4. Client-first. Execute it on the local device, but if that device isn't supported fall back to a server
+5. Server-first. Execute on the server, but if it's unavailable (network interrupt, maintenance, DDoS) execute locally
+   (Both 4 and 5 could be implemented literally, where switching environments is a last resort,
    or as a threshhold, and some huge performance discrepancy is treated as effectively being unavailable)
     - introduces caching concerns
-5. Save data. Use exclusively remote until some state is reached (such as a user opting in to offline availability). Then download client-side code and pivot to any of these other strategies
 
+So how do we demonstrate this? Some of these use cases are mutually exclusive. You can't use 2 and 3 at the same time for the same thing, nor 4 and 5. We either need:
+ - different demo apps
+ - different parts of the same demo app
+ - a way for the user to change them on the fly
+
+Dynamically changing seems good for 4 and 5. Pretty easy to set up a bias system that runs from 0 to `Infinity` (a valid JS value). The bias would be multiplied against the estimated runtime on client side, so 0 is always run on client, Infinity is always run on server, anything in between defines the performance delta. Probably make the user selection a log scale, since 1 needs to be the midpoint between 0 and Infinity.
+
+(I suppose it could also run from -Inf - +Inf and some sort of addition, rather than multiplication, combination. It's tricky because it would still have to be normalized against wildly different runtimes; the number can't be a performance delta in seconds because that could mean nothing in a process designed to run for hours.)
+(Maybe I just make it so a negative bias becomes -1/n...)
+
+2 and 3 would be tough to do as a slider, though I suppose we could set a cookie and then ask the user to refresh the page. Better to make different demos (perhaps the same demo but on 3 different web pages)
+
+So right now here is the spec for a demo:
+ - 3 pages. One blocks rendering while the library loads. One uses lazy loading. One uses remote until the user triggers it.
+ - All 3 pages let you perform some expensive computation (AI image generation seems like a good option)
+ - Have a side panel that:
+    - allows the user to control the bias
+    - simulate server/client unavailability
+    - simulate network throttling (is that possible?)
+    - simulate faster/slower server/client
+    - see stats/logs of requests
+    - see estimated costs (approximated through CPU time used on client/server?)
+ - perhaps a 4th page where the server-side code is implemented in native code, just to show we can
+
+I kinda don't want to support min requirements in a spec kind of way
+ - limited access to specs through browser APIs
+ - if a user is OK with something taking forever, why stop them?
+ - Performance deltas feel more flexible anyway
+ 
