@@ -5,8 +5,8 @@ User Considerations:
 
 1.  **Performance**
 
-  1.  Run in the most performant environment
-  2.  Implement the server-side version using native languages/APIs
+   1.  Run in the most performant environment
+   2.  Implement the server-side version using native languages/APIs
 
 3.  **Availability**
 
