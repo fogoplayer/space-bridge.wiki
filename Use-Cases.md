@@ -4,19 +4,16 @@ Last week I was able to sit down and spell out the potential use cases for this 
 User Considerations:
 
 1.  **Performance**
-
-    a.  Run in the most performant environment
-    b.  Implement the server-side version using native languages/APIs
-
+    1.  Run in the most performant environment
+    2.  Implement the server-side version using native languages/APIs
 3.  **Availability**
-  a.  network problems interrupt client/server communication
-  b.  client doesn't meet minimum specs
-  c.  client-side code has not been downloaded
-  d.  server is down (maintenance/overloaded)
+    1.  network problems interrupt client/server communication
+    2.  client doesn't meet minimum specs
+    3.  client-side code has not been downloaded
+    4.  server is down (maintenance/overloaded)
 5.  **Cost**
-
-  1.  Cheaper for customer for code to run on the server
-  2.  Cheaper for company for code to run on the client
+    1.  Cheaper for customer for code to run on the server
+    2.  Cheaper for company for code to run on the client
 
 Types of users:
 
