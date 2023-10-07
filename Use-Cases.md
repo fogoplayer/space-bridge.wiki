@@ -22,10 +22,17 @@ Not every combination of advantages makes sense, but many do. That makes creatin
 (This project focuses on the browser, but theoretically it could be rewritten as isomorphic Java code to run inside of Android and Spring, or C# to run inside of a Unity game and a .NET server.)
 
 With that said, we can narrow things down to a few key categories:
- - Performance - sometimes it's faster to run in one place, sometimes it's faster to run in the other
-   - this can be expanded to also include differences in language
- - Availability - sometimes the server is unavailable due to network problems or downtime; sometimes the client doesn't meet minimum specs or needs to download the code
- - Cost - Everyone would rather the code runs on someone else's computer
+ - Performance
+    - Run in the most performant environment
+    - Implement the server-side version using native languages/APIs
+ - Availability 
+    - network problems interrupt client/server communication
+    - client doesn't meet minimum specs
+    - client-side code has not been downloaded
+    - server is down (maintenance/overloaded)
+ - Cost 
+    - Cheaper for customer to run on the server
+    - Cheaper for company to run on the client
 
 I tend to focus on performance in my discussions because it's the hardest part to solve. The "define if statement" we talk about so much is pretty simple for availability issues: 
 
