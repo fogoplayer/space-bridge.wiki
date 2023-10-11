@@ -83,6 +83,7 @@ With that said, we can narrow things down to a few key categories:
     - client doesn't meet minimum specs
     - client-side code has not been downloaded
     - server is down (maintenance/overloaded)
+    - client doesn't support your version of JS
  - Cost 
     - Cheaper for customer to run on the server
     - Cheaper for company to run on the client
