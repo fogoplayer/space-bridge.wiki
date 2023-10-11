@@ -11,6 +11,7 @@ User Considerations:
     2.  client doesn't meet minimum specs
     3.  client-side code has not been downloaded
     4.  server is down (maintenance/overloaded)
+    5.  client isn't using a supported JS version
 5.  **Cost**
     1.  Cheaper for customer for code to run on the server
     2.  Cheaper for company for code to run on the client
