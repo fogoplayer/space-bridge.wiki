@@ -15,3 +15,5 @@ How can we secure client-side code?
 Can we have clients use each other as execution environments? Your workstation beefs up your laptop?
 
 Can we provide an abstraction on top of the file system using something like IndexedDB?
+
+Retry vs circuit breaker--how do we want to handle this?
